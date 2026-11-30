@@ -75,6 +75,9 @@ With `@Observable`, SwiftUI records which properties each body reads. A change t
 5. **Ask why.** Read the **Root Causes** column.
    - With `ObservableObject` it's an anonymous `<transaction>`: SwiftUI only knows the store changed.
    - With `@Observable` it names the store, for example `@Observable DashboardStore.(Int)`. Release builds show the property's type instead of its name; Debug builds show `.tick`.
+  
+   <img width="2000" height="1019" alt="long-updates-annotated" src="https://github.com/user-attachments/assets/dbc44f67-0932-47d1-b0ad-2f0f45668afc" />
+
 
 ### Measured (Release build, one tick)
 
