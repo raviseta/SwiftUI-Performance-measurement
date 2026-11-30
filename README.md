@@ -69,15 +69,17 @@ With `@Observable`, SwiftUI records which properties each body reads. A change t
 1. **Profile a Release build.** Press **⌘I** and choose the **SwiftUI** template. The shared scheme profiles in Release; Debug builds distort timings. In the trace, the Module column should say `RedrawLab`, not `RedrawLab.debug.dylib`. If it says the latter, Instruments attached to an app started with ⌘R; quit it and use ⌘I instead. Use a real device for timings if you can.
 2. **Record one interaction.** Leave `ObservableObject` selected for about 6 seconds, tap `@Observable`, wait another 6 seconds, then stop. One trace now holds both the before and the after.
 3. **Read the timeline.** The **Long View Body Updates** lane is busy until the switch and empty after it.
+
+   ![Instruments timeline: the Long View Body Updates lane is busy with ObservableObject and goes empty after switching to @Observable](https://github.com/user-attachments/assets/dbc44f67-0932-47d1-b0ad-2f0f45668afc)
+
+   *Each tick, `LegacyWorkspaceCard` (~0.6 ms) and `LegacyProjectsCard` (~0.9 ms) re-run their bodies, though neither reads `tick`. After the switch to `@Observable` (dashed line), the Long View Body Updates lane goes empty.*
+
 4. **Compare the views.** Select a range on **View Body Updates** and open the table (**⌘4**).
    - Before the switch, `LegacyWorkspaceCard` and `LegacyProjectsCard` run on every tick, though neither reads `tick`.
    - After it, only the ticker's views appear.
 5. **Ask why.** Read the **Root Causes** column.
    - With `ObservableObject` it's an anonymous `<transaction>`: SwiftUI only knows the store changed.
    - With `@Observable` it names the store, for example `@Observable DashboardStore.(Int)`. Release builds show the property's type instead of its name; Debug builds show `.tick`.
-  
-   <img width="2000" height="1019" alt="long-updates-annotated" src="https://github.com/user-attachments/assets/dbc44f67-0932-47d1-b0ad-2f0f45668afc" />
-
 
 ### Measured (Release build, one tick)
 
